@@ -32,6 +32,9 @@ SUCH DAMAGE.
 
 _BEGIN_STD_C
 
+/* Winsock owns fd_set, FD_* and select when it was included first. */
+#ifndef _WINSOCKAPI_
+
 #define _SYS_TYPES_FD_SET
 /*
  * Select uses bit masks of file descriptors in longs.
@@ -79,6 +82,8 @@ typedef struct fd_set {
 
 int select(int __n, fd_set *__readfds, fd_set *__writefds, fd_set *__exceptfds,
            struct timeval *__timeout);
+
+#endif /* !_WINSOCKAPI_ */
 
 _END_STD_C
 
