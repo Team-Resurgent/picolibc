@@ -43,10 +43,13 @@ typedef __time_t time_t;
 
 /*
  * Structure returned by gettimeofday(2) system call, and used in other calls.
+ * Winsock provides its own timeval when winsock2.h was included first.
  */
+#ifndef _WINSOCKAPI_
 struct timeval {
     time_t      tv_sec;  /* seconds */
     suseconds_t tv_usec; /* and microseconds */
 };
+#endif
 
 #endif /* !_SYS__TIMEVAL_H_ */
